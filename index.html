@@ -1,61 +1,635 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>ShopBuddy AI Assistant</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopBuddy AI Assistant</title>
+
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:#f1f3f6;color:#212121;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif}
-.app{height:100%;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 280px;gap:12px;padding:12px}
-@media(max-width:780px){.app{grid-template-columns:1fr}.side{display:none}}
-.chat{background:#fff;border:1px solid #e0e0e0;border-radius:12px;display:flex;flex-direction:column;min-height:0}
-header{background:#2874f0;color:#fff;padding:12px 16px;border-radius:12px 12px 0 0}header div{font-size:.8rem;opacity:.9}
-#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:85%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{background:#eef3fd;align-self:flex-start}.me{background:#2874f0;color:#fff;align-self:flex-end}.err{background:#fdecea;color:#b71c1c;align-self:flex-start}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
-.chip{border:1px solid #2874f0;color:#2874f0;background:none;border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e0e0e0}
-input{flex:1;font:inherit;border:1px solid #e0e0e0;border-radius:99px;padding:10px 16px}
-.send{background:#2874f0;color:#fff;border:0;border-radius:99px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer}
-.send:disabled{opacity:.5}
-.side{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:14px;font-size:.85rem;overflow-y:auto}
-.side p{color:#6b7280;margin:0 0 10px}.o{border:1px solid #e0e0e0;border-radius:8px;padding:8px;margin-bottom:8px}
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background: #f1f3f6;
+    color: #212121;
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI",
+          Roboto, "Noto Sans Tamil", sans-serif;
+}
+
+.app {
+    height: 100%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 12px;
+    padding: 12px;
+}
+
+.chat {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+header {
+    background: #2874f0;
+    color: white;
+    padding: 15px 18px;
+    border-radius: 12px 12px 0 0;
+}
+
+header b {
+    font-size: 20px;
+}
+
+header div {
+    font-size: 13px;
+    opacity: .9;
+}
+
+.status {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #dbeafe;
+}
+
+#log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.m {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #eef3fd;
+    align-self: flex-start;
+}
+
+.me {
+    background: #2874f0;
+    color: white;
+    align-self: flex-end;
+}
+
+.err {
+    background: #fdecea;
+    color: #b71c1c;
+    align-self: flex-start;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 14px 12px;
+}
+
+.chip {
+    border: 1px solid #2874f0;
+    color: #2874f0;
+    background: white;
+    border-radius: 99px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.chip:hover {
+    background: #eef3fd;
+}
+
+form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #e0e0e0;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    border: 1px solid #ddd;
+    border-radius: 99px;
+    padding: 11px 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2874f0;
+}
+
+.send {
+    background: #2874f0;
+    color: white;
+    border: 0;
+    border-radius: 99px;
+    padding: 0 22px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.send:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.side {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 13px;
+    overflow-y: auto;
+}
+
+.side p {
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.o {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 9px;
+}
+
+.o small {
+    color: #6b7280;
+}
+
+.tip {
+    background: #eef3fd;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 780px) {
+    .app {
+        grid-template-columns: 1fr;
+        padding: 5px;
+    }
+
+    .side {
+        display: none;
+    }
+
+    .m {
+        max-width: 92%;
+    }
+
+    header b {
+        font-size: 18px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
-<section class="chat">
-  <header><b>ShopBuddy Assistant</b><div>Orders, returns, refunds and product help</div></header>
-  <div id="log"></div><div class="chips" id="chips"></div>
-  <form id="f"><input id="q" placeholder="Type your question…" autocomplete="off"><button class="send" id="s">Send</button></form>
-</section>
-<aside class="side"><b>Demo orders</b><p>Made-up data. Try these:</p>
-  <div class="o"><b>OD1001</b><br>Earbuds · delivered · phone ends 4821</div>
-  <div class="o"><b>OD1002</b><br>Galaxy M35 · shipped · phone ends 4821</div>
-  <div class="o"><b>OD1003</b><br>Mixer grinder · confirmed · phone ends 7730</div>
-  <div class="o"><b>OD1004</b><br>Running shoes · delivered 12 days ago · phone ends 7730</div>
-</aside>
+
+    <!-- CHAT SECTION -->
+
+    <section class="chat">
+
+        <header>
+            <b>ShopBuddy Assistant 🤖</b>
+            <div>Orders, returns, refunds and product help</div>
+            <div class="status" id="status">
+                ● Ready to help
+            </div>
+        </header>
+
+        <div id="log"></div>
+
+        <!-- QUICK SUGGESTIONS -->
+
+        <div class="chips" id="chips"></div>
+
+        <!-- MESSAGE INPUT -->
+
+        <form id="f">
+
+            <input
+                id="q"
+                placeholder="Type your question..."
+                autocomplete="off"
+                maxlength="2000"
+                required
+            >
+
+            <button class="send" id="s" type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- DEMO ORDER SECTION -->
+
+    <aside class="side">
+
+        <b>Demo Orders</b>
+
+        <p>Sample orders from your backend database.</p>
+
+        <div class="o">
+            <b>OD1001</b><br>
+            <small>Pending · Phone ends 4801</small>
+        </div>
+
+        <div class="o">
+            <b>OD1002</b><br>
+            <small>Confirmed · Phone ends 4802</small>
+        </div>
+
+        <div class="o">
+            <b>OD1003</b><br>
+            <small>Processing · Phone ends 4803</small>
+        </div>
+
+        <div class="o">
+            <b>OD1004</b><br>
+            <small>Shipped · Phone ends 4804</small>
+        </div>
+
+        <div class="tip">
+            <b>Example:</b><br>
+            Track order OD1001. My phone ends in 4801.
+        </div>
+
+    </aside>
+
 </div>
+
 <script>
-const log=document.getElementById("log"),q=document.getElementById("q"),s=document.getElementById("s"),chips=document.getElementById("chips");
-const history=[];let busy=false;
-function add(cls,t){const d=document.createElement("div");d.className="m "+cls;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-add("bot","Hi! I'm ShopBuddy 👋 I can track orders, help with returns and cancellations, and suggest products. How can I help?");
-["Where is my order OD1002?","I want to return OD1001","Suggest earphones under ₹2000","Cancel my order OD1003"].forEach(t=>{
-const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.onclick=()=>{q.value=t;send()};chips.appendChild(b)});
-async function send(){
-const text=q.value.trim();if(!text||busy)return;busy=true;s.disabled=true;q.value="";chips.style.display="none";
-add("me",text);history.push({role:"user",content:text});const bubble=add("bot","Thinking...");
-try{
-const r=await fetch("https://shopbuddybackend-1.onrender.com/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
-const data=await r.json();
-if(!r.ok)throw new Error(data.error||"Request failed");
-bubble.textContent=data.reply;history.push({role:"assistant",content:data.reply});
-}catch(e){bubble.className="m err";bubble.textContent=e.message;history.pop()}
-finally{busy=false;s.disabled=false;q.focus()}}
-document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();send()});
+
+// ============================================
+// 1. CONFIGURATION
+// ============================================
+
+const API_URL =
+"https://shopbuddybackend-1.onrender.com/api/chat";
+
+const HEALTH_URL =
+"https://shopbuddybackend-1.onrender.com/health";
+
+
+// ============================================
+// 2. DOM ELEMENTS
+// ============================================
+
+const log = document.getElementById("log");
+const q = document.getElementById("q");
+const s = document.getElementById("s");
+const chips = document.getElementById("chips");
+const status = document.getElementById("status");
+
+const form = document.getElementById("f");
+
+
+// ============================================
+// 3. CHAT HISTORY
+// ============================================
+
+const history = [];
+
+let busy = false;
+
+
+// ============================================
+// 4. DISPLAY MESSAGE
+// ============================================
+
+function add(cls, message) {
+
+    const div = document.createElement("div");
+
+    div.className = "m " + cls;
+
+    div.textContent = message;
+
+    log.appendChild(div);
+
+    log.scrollTop = log.scrollHeight;
+
+    return div;
+}
+
+
+// ============================================
+// 5. WELCOME MESSAGE
+// ============================================
+
+add(
+    "bot",
+    "Hi! I'm ShopBuddy 👋\n\n" +
+    "I can help you with:\n" +
+    "• Order tracking\n" +
+    "• Product recommendations\n" +
+    "• Returns and refunds\n" +
+    "• Order cancellation\n\n" +
+    "How can I help you today?"
+);
+
+
+// ============================================
+// 6. QUICK SUGGESTIONS
+// ============================================
+
+const suggestions = [
+
+    "Show me refrigerators",
+
+    "Suggest washing machines under ₹25000",
+
+    "Track order OD1001, phone ends 4801",
+
+    "I want to return my order",
+
+    "How can I cancel my order?"
+
+];
+
+suggestions.forEach(text => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "chip";
+
+    button.textContent = text;
+
+    button.onclick = () => {
+
+        q.value = text;
+
+        send();
+
+    };
+
+    chips.appendChild(button);
+
+});
+
+
+// ============================================
+// 7. BACKEND HEALTH CHECK
+// ============================================
+
+async function checkBackend() {
+
+    try {
+
+        const response = await fetch(HEALTH_URL);
+
+        if (!response.ok) {
+            throw new Error("Backend unavailable");
+        }
+
+        const data = await response.json();
+
+        if (data.ok) {
+
+            status.textContent =
+                "● Backend connected";
+
+            status.style.color = "#dcfce7";
+
+        }
+
+    } catch (error) {
+
+        status.textContent =
+            "● Backend connection unavailable";
+
+        status.style.color = "#fecaca";
+
+    }
+
+}
+
+
+// ============================================
+// 8. SEND MESSAGE TO GEMINI BACKEND
+// ============================================
+
+async function send() {
+
+    const text = q.value.trim();
+
+    if (!text || busy) {
+        return;
+    }
+
+    busy = true;
+
+    s.disabled = true;
+
+    q.disabled = true;
+
+    chips.style.display = "none";
+
+    add("me", text);
+
+    // Add user message to history
+
+    history.push({
+        role: "user",
+        content: text
+    });
+
+    const bubble = add("bot", "Thinking...");
+
+    status.textContent = "● ShopBuddy is responding...";
+
+    try {
+
+        // Allow enough time for Render free instance
+        // to wake up after inactivity.
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(() => {
+            controller.abort();
+        }, 90000);
+
+        let response;
+
+        try {
+
+            response = await fetch(API_URL, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    messages: history
+
+                }),
+
+                signal: controller.signal
+
+            });
+
+        } finally {
+
+            clearTimeout(timeout);
+
+        }
+
+
+        // Parse backend response
+
+        const data = await response.json();
+
+
+        // Handle API errors
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error || "Server request failed."
+            );
+
+        }
+
+
+        // Check AI response
+
+        if (!data.reply) {
+
+            throw new Error(
+                "Empty response received from ShopBuddy."
+            );
+
+        }
+
+
+        // Display AI response
+
+        bubble.textContent = data.reply;
+
+
+        // Save assistant response
+
+        history.push({
+
+            role: "assistant",
+
+            content: data.reply
+
+        });
+
+
+        status.textContent = "● Connected";
+
+    }
+
+    catch (error) {
+
+        bubble.className = "m err";
+
+        let errorMessage = error.message;
+
+        if (error.name === "AbortError") {
+
+            errorMessage =
+                "The server took too long to respond. Please try again.";
+
+        } else if (
+            error instanceof TypeError
+        ) {
+
+            errorMessage =
+                "Unable to connect to the backend. Please check the server, CORS settings and API URL.";
+
+        }
+
+        bubble.textContent =
+            "Sorry! " + errorMessage;
+
+        // Remove failed user message from history
+
+        history.pop();
+
+        status.textContent = "● Connection error";
+
+    }
+
+    finally {
+
+        busy = false;
+
+        s.disabled = false;
+
+        q.disabled = false;
+
+        q.focus();
+
+        log.scrollTop = log.scrollHeight;
+
+    }
+
+}
+
+
+// ============================================
+// 9. FORM SUBMISSION
+// ============================================
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    send();
+
+});
+
+
+// ============================================
+// 10. INITIALIZE APPLICATION
+// ============================================
+
+checkBackend();
+
+q.focus();
+
 </script>
+
 </body>
 </html>
+
+HTML
