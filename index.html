@@ -49,7 +49,7 @@ async function send(){
 const text=q.value.trim();if(!text||busy)return;busy=true;s.disabled=true;q.value="";chips.style.display="none";
 add("me",text);history.push({role:"user",content:text});const bubble=add("bot","Thinking...");
 try{
-const r=await fetch("https://onrender.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
+const r=await fetch("https://shopbuddybackend-1.onrender.com"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
 const data=await r.json();
 if(!r.ok)throw new Error(data.error||"Request failed");
 bubble.textContent=data.reply;history.push({role:"assistant",content:data.reply});
