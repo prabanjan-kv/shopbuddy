@@ -450,6 +450,9 @@ async function send() {
         return;
     }
 
+    // FIX: Clear the input immediately after reading it.
+    q.value = "";
+
     busy = true;
 
     s.disabled = true;
@@ -631,5 +634,3 @@ q.focus();
 
 </body>
 </html>
-
-
